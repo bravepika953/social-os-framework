@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社会OS分析フレームワーク</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .layer-box {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+        .layer-box:hover {
+            transform: translateX(10px);
+            background-color: rgba(30, 41, 59, 0.8);
+            border-left-color: #38bdf8;
+        }
+        .active-layer {
+            background-color: rgba(30, 41, 59, 1);
+            border-left-color: #38bdf8;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+        .arrow {
+            width: 2px;
+            height: 20px;
+            background: linear-gradient(to bottom, #38bdf8, transparent);
+            margin-left: 20px;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 flex flex-col items-center">
+
+    <div class="max-w-3xl w-full">
+        <header class="text-center mb-12">
+            <h1 class="text-2xl md:text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+                社会OS分析フレームワーク
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base">― 正しさではなく「構造」で動く社会の解剖図 ―</p>
+        </header>
+
+        <div class="space-y-2">
+            
+            <!-- Layer 6: Output -->
+            <div id="layer6" class="layer-box p-4 rounded-r-lg bg-slate-800/50" onclick="highlight(6)">
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-400 font-bold">Layer 6</span>
+                    <h2 class="text-lg font-bold text-white">出力（Visible Reality）</h2>
+                </div>
+                <p class="text-xs text-blue-300 mt-1">【見える結果】炎上、分断、政治ショー、NGOの沈黙</p>
+                <div id="desc6" class="hidden text-sm text-gray-400 mt-2 border-t border-slate-700 pt-2">
+                    社会の表面に現れる現象。これらは「原因」ではなく、下層のOSやフィルターを通った末の「結果」である。
+                </div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <!-- Layer 5: Equilibrium -->
+            <div id="layer5" class="layer-box p-4 rounded-r-lg bg-slate-800/50" onclick="highlight(5)">
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-400 font-bold">Layer 5</span>
+                    <h2 class="text-lg font-bold text-white">均衡（System Equilibrium）</h2>
+                </div>
+                <p class="text-xs text-blue-300 mt-1">【変化阻害】ナッシュ均衡、生存本能、炎上回避</p>
+                <div id="desc5" class="hidden text-sm text-gray-400 mt-2 border-t border-slate-700 pt-2">
+                    なぜ変わらないのか。各プレイヤーが生存のために最適行動をとった結果生じる「動けない状態」。
+                </div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <!-- Layer 4: Filter -->
+            <div id="layer4" class="layer-box p-4 rounded-r-lg bg-slate-800/50" onclick="highlight(4)">
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-400 font-bold">Layer 4</span>
+                    <h2 class="text-lg font-bold text-white">制度フィルター（Institution Filter）</h2>
+                </div>
+                <p class="text-xs text-blue-300 mt-1">【歪み発生】資金構造、メディア、支持層、組織生存</p>
+                <div id="desc4" class="hidden text-sm text-gray-400 mt-2 border-t border-slate-700 pt-2">
+                    理念が現実の制約（カネ・票・維持）によって変形する。インセンティブが行動を規定する層。
+                </div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <!-- Layer 3: OS -->
+            <div id="layer3" class="layer-box p-4 rounded-r-lg bg-slate-800/50" onclick="highlight(3)">
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-400 font-bold">Layer 3</span>
+                    <h2 class="text-lg font-bold text-white">動員OS（Mobilization OS）</h2>
+                </div>
+                <p class="text-xs text-blue-300 mt-1">【社会を動かす形式】理念 / 共感 / 敵味方 / 生活機能</p>
+                <div id="desc3" class="hidden text-sm text-gray-400 mt-2 border-t border-slate-700 pt-2">
+                    物語を社会的な運動エネルギーに変換する方式。時代や環境（テクノロジー）によって更新される。
+                </div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <!-- Layer 2: Narrative -->
+            <div id="layer2" class="layer-box p-4 rounded-r-lg bg-slate-800/50" onclick="highlight(2)">
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-400 font-bold">Layer 2</span>
+                    <h2 class="text-lg font-bold text-white">翻訳エンジン（Narrative Engine）</h2>
+                </div>
+                <p class="text-xs text-blue-300 mt-1">【物語変換】善vs悪、被害vs加害、現実の圧縮</p>
+                <div id="desc2" class="hidden text-sm text-gray-400 mt-2 border-t border-slate-700 pt-2">
+                    複雑な現実を、人が理解・反応しやすい「物語」へ単純化するレイヤー。
+                </div>
+            </div>
+
+            <div class="arrow"></div>
+
+            <!-- Layer 1: Input -->
+            <div id="layer1" class="layer-box p-4 rounded-r-lg bg-slate-800/50" onclick="highlight(1)">
+                <div class="flex items-center gap-3">
+                    <span class="text-blue-400 font-bold">Layer 1</span>
+                    <h2 class="text-lg font-bold text-white">入力（Raw Input）</h2>
+                </div>
+                <p class="text-xs text-blue-300 mt-1">【生の感情・主張】正義、怒り、不安、理念、希望</p>
+                <div id="desc1" class="hidden text-sm text-gray-400 mt-2 border-t border-slate-700 pt-2">
+                    社会の底流にある未加工のエネルギー。ここだけでは社会は動かない。
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="mt-12 p-6 rounded-xl bg-blue-900/20 border border-blue-500/30">
+            <h3 class="text-sm font-bold text-blue-400 mb-2">🧭 分析のガイド</h3>
+            <ol class="text-xs md:text-sm text-gray-300 space-y-1 list-decimal list-inside">
+                <li>何が起きたか（出力）を見る</li>
+                <li>どのOSが起動しているか（動員）を特定する</li>
+                <li>何がそれを歪めたか（制度）を解剖する</li>
+                <li>なぜ変わらないか（均衡）を観察する</li>
+            </ol>
+        </footer>
+
+        <div class="mt-8 text-center text-gray-500 text-xs italic">
+            #社会OS #制度OS #動員OS #構造分析
+        </div>
+    </div>
+
+    <script>
+        function highlight(layerNum) {
+            // Reset all
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById('layer' + i).classList.remove('active-layer');
+                document.getElementById('desc' + i).classList.add('hidden');
+            }
+            // Active current
+            document.getElementById('layer' + layerNum).classList.add('active-layer');
+            document.getElementById('desc' + layerNum).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
